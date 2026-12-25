@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+:root {
+  --xmas-bg: #16060d;
+  --xmas-crimson: #d91e3a;
+  --xmas-gold: #ffd97d;
+  --xmas-cream: #fff6ee;
+  --glass-border: rgba(255, 214, 178, 0.28);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--xmas-bg);
+  color: var(--xmas-cream);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+/* Velvet crimson & champagne frosted glass */
+.festive-glass {
+  background: linear-gradient(
+    145deg,
+    rgba(66, 13, 28, 0.78),
+    rgba(32, 8, 17, 0.76)
+  );
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow:
+    0 14px 38px rgba(14, 2, 7, 0.56),
+    inset 0 1px 0 rgba(255, 232, 200, 0.2);
+}
+
+.festive-btn {
+  min-block-size: 40px;
+  min-inline-size: 40px;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 160ms ease,
+    box-shadow 180ms ease;
+}
+
+@media (pointer: coarse) {
+  .festive-btn {
+    min-block-size: 44px;
+    min-inline-size: 44px;
+  }
+}
+
+/* Accessible high-contrast focus ring */
+:where(button, a, input, [tabindex]):focus-visible {
+  outline: 2.5px solid #ffd97d;
+  outline-offset: 3px;
+}
+
+/* Visually hidden helper for screen-reader-only live announcements */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> top-layer animation & scroll containment (Modern Web Guidance) */
+dialog.festive-dialog {
+  margin: auto;
+  padding: 0;
+  max-width: min(92vw, 31rem);
+  width: 100%;
+  border: 1px solid rgba(255, 218, 168, 0.36);
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    160deg,
+    rgba(72, 14, 30, 0.95),
+    rgba(34, 8, 18, 0.97)
+  );
+  color: #fff6ee;
+  box-shadow:
+    0 26px 72px rgba(12, 2, 6, 0.78),
+    0 0 46px rgba(235, 58, 88, 0.24),
+    inset 0 1px 0 rgba(255, 232, 194, 0.24);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.festive-dialog {
+    transform: translateY(10px) scale(0.94);
+  }
+}
+
+dialog.festive-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.festive-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(10px) scale(0.94);
+    }
+  }
+}
+
+dialog.festive-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(16, 4, 9, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.festive-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgba(16, 4, 9, 0.65);
+  backdrop-filter: blur(8px);
+
+  @starting-style {
+    background-color: rgba(16, 4, 9, 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.festive-dialog,
+  dialog.festive-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+@keyframes floatBubble {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px) scale(0.94);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, 0px) scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: translate(-50%, -4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px) scale(0.97);
+  }
+}
+
+.snowman-bubble {
+  animation: floatBubble 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.guide-dropdown {
+  transform-origin: top right;
+  animation: dropdownIn 180ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowman-bubble {
+    animation: none;
+    transform: translate(-50%, 0);
+  }
+  .guide-dropdown {
+    animation: none;
+  }
+}
