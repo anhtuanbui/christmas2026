@@ -145,7 +145,7 @@ class HolidayAudioEngine {
     window.removeEventListener("keydown", this.handleUnlockGesture, opts);
   }
 
-  private playCelestaTone(freq: number, volume = 0.14, duration = 1.4, delay = 0) {
+  private playCelestaTone(freq: number, volume = 0.08, duration = 1.4, delay = 0) {
     const ctx = this.ensureContext();
     if (!ctx || freq <= 0) return;
     if (ctx.state === "suspended") {
@@ -166,11 +166,11 @@ class HolidayAudioEngine {
     osc2.frequency.setValueAtTime(freq * 2, now);
 
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.014);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
 
     overtoneGain.gain.setValueAtTime(0.0001, now);
-    overtoneGain.gain.exponentialRampToValueAtTime(volume * 0.24, now + 0.01);
+    overtoneGain.gain.exponentialRampToValueAtTime(volume * 0.22, now + 0.01);
     overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.45);
 
     osc1.connect(gain);
@@ -255,11 +255,11 @@ class HolidayAudioEngine {
     const step = this.melody[this.stepIndex % this.melody.length];
     this.stepIndex = (this.stepIndex + 1) % this.melody.length;
 
-    const beatMs = 450;
+    const beatMs = 460;
     if (step.note > 0) {
-      this.playCelestaTone(step.note, 0.16, 1.45);
+      this.playCelestaTone(step.note, 0.06, 1.35);
       if (step.harmony) {
-        this.playCelestaTone(step.harmony, 0.085, 1.85, 0.02);
+        this.playCelestaTone(step.harmony, 0.032, 1.8, 0.02);
       }
     }
 
@@ -272,8 +272,8 @@ class HolidayAudioEngine {
     if (!this.sfxEnabled) return;
     const notes = [659.25, 783.99, 987.77, 1046.5, 1174.66, 1318.51];
     const base = notes[Math.floor(Math.random() * notes.length)];
-    this.playCelestaTone(base, 0.16, 0.9, 0);
-    this.playCelestaTone(base * 1.5, 0.09, 0.7, 0.06);
+    this.playCelestaTone(base, 0.09, 0.9, 0);
+    this.playCelestaTone(base * 1.5, 0.05, 0.7, 0.06);
   }
 
   public playSnowmanPoke() {
@@ -293,7 +293,7 @@ class HolidayAudioEngine {
     osc.frequency.exponentialRampToValueAtTime(510, now + 0.22);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.exponentialRampToValueAtTime(0.15, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
     gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
 
     osc.connect(gain);
@@ -301,15 +301,15 @@ class HolidayAudioEngine {
     osc.start(now);
     osc.stop(now + 0.3);
 
-    this.playCelestaTone(1046.5, 0.1, 0.55, 0.08);
-    this.playCelestaTone(1318.51, 0.08, 0.5, 0.14);
+    this.playCelestaTone(1046.5, 0.055, 0.55, 0.08);
+    this.playCelestaTone(1318.51, 0.045, 0.5, 0.14);
   }
 
   public playGiftOpen() {
     if (!this.sfxEnabled) return;
     const chord = [523.25, 659.25, 783.99, 1046.5, 1318.51];
     chord.forEach((n, idx) => {
-      this.playCelestaTone(n, 0.13, 1.35, idx * 0.055);
+      this.playCelestaTone(n, 0.07, 1.35, idx * 0.055);
     });
   }
 
@@ -317,14 +317,14 @@ class HolidayAudioEngine {
     if (!this.sfxEnabled) return;
     const arpeggio = [523.25, 659.25, 783.99, 987.77, 1174.66, 1318.51, 1567.98];
     arpeggio.forEach((n, idx) => {
-      this.playCelestaTone(n, 0.12, 1.5, idx * 0.05);
+      this.playCelestaTone(n, 0.065, 1.5, idx * 0.05);
     });
   }
 
   public playLightToggle() {
     if (!this.sfxEnabled) return;
-    this.playCelestaTone(880, 0.12, 0.6, 0);
-    this.playCelestaTone(1174.66, 0.1, 0.7, 0.05);
+    this.playCelestaTone(880, 0.06, 0.6, 0);
+    this.playCelestaTone(1174.66, 0.05, 0.7, 0.05);
   }
 }
 
