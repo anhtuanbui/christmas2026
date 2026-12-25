@@ -45,6 +45,7 @@ export function WonderlandExperience() {
   const [paletteIndex, setPaletteIndex] = useState(0);
   const [snowIndex, setSnowIndex] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(true);
+  const [audioAudible, setAudioAudible] = useState(false);
 
   // Progress & feedback
   const [ornamentCount, setOrnamentCount] = useState(0);
@@ -78,9 +79,11 @@ export function WonderlandExperience() {
     if (from) setSenderName(from.slice(0, 32));
 
     // Start holiday music box by default (and seamlessly unlock on first tap/click if browser suspends autoplay)
+    const unsubscribeAudio = holidayAudio.onRunningChange(setAudioAudible);
     holidayAudio.startMusic();
 
     return () => {
+      unsubscribeAudio();
       holidayAudio.stopMusic();
       if (quoteTimeoutRef.current !== null) window.clearTimeout(quoteTimeoutRef.current);
       if (toastTimeoutRef.current !== null) window.clearTimeout(toastTimeoutRef.current);
@@ -378,6 +381,18 @@ export function WonderlandExperience() {
           )}
         </div>
       </header>
+
+      {/* Gentle prompt ONLY when the browser's autoplay policy requires one tap to enable sound */}
+      {musicPlaying && !audioAudible && (
+        <button
+          type="button"
+          onClick={() => holidayAudio.startMusic()}
+          className="festive-glass festive-btn fixed bottom-6 left-1/2 z-30 inline-flex -translate-x-1/2 items-center gap-2 rounded-full border-amber-200/45 px-5 py-2 text-xs font-semibold text-amber-100 shadow-xl hover:bg-rose-900/70"
+        >
+          <Music className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
+          <span>Click anywhere to start Christmas music</span>
+        </button>
+      )}
 
       {/* Brief subtle feedback toast after interacting with a 3D object */}
       {feedbackToast && (
