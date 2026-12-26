@@ -11,7 +11,6 @@ export type ActiveDialogPayload =
 interface GiftDialogProps {
   payload: ActiveDialogPayload | null;
   recipientName: string;
-  recipientNativeName?: string;
   senderName: string;
   onClose: () => void;
 }
@@ -63,7 +62,6 @@ async function closeTopLayerDialog(dialog: HTMLDialogElement) {
 export function GiftDialog({
   payload,
   recipientName,
-  recipientNativeName,
   senderName,
   onClose,
 }: GiftDialogProps) {
@@ -197,14 +195,6 @@ export function GiftDialog({
             className="font-display relative mt-4 bg-gradient-to-r from-amber-100 via-white to-rose-200 bg-clip-text text-4xl font-semibold tracking-tight text-transparent sm:text-5xl"
           >
             {GIFT_CONFIG.mainCard.title}, {recipientName}
-            {recipientNativeName && (
-              <span
-                lang="zh-Hant"
-                className="ml-2.5 inline-block align-middle text-2xl font-medium text-amber-200/95 sm:text-3xl"
-              >
-                {recipientNativeName}
-              </span>
-            )}
           </h1>
 
           <div className="relative mt-5 space-y-3.5 text-sm leading-relaxed text-rose-50/90 sm:text-[15px]">

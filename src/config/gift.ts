@@ -38,7 +38,6 @@ export interface LightPalette {
  */
 export const GIFT_CONFIG = {
   recipientName: "Pei Tsen",
-  recipientNativeName: "劉珮岑",
   senderName: "Tuan",
   mainCard: {
     badge: "A Christmas Letter For You",

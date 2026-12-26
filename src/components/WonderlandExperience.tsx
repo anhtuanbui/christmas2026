@@ -35,9 +35,6 @@ export function WonderlandExperience() {
 
   // Personalization (editable in src/config/gift.ts or via ?to=Name&from=Name)
   const [recipientName, setRecipientName] = useState<string>(GIFT_CONFIG.recipientName);
-  const [recipientNativeName, setRecipientNativeName] = useState<string | undefined>(
-    GIFT_CONFIG.recipientNativeName,
-  );
   const [senderName, setSenderName] = useState<string>(GIFT_CONFIG.senderName);
 
   // 3D world state driven purely by direct interactions with 3D objects
@@ -70,12 +67,7 @@ export function WonderlandExperience() {
     const params = new URLSearchParams(window.location.search);
     const to = params.get("to")?.trim();
     const from = params.get("from")?.trim();
-    if (to) {
-      setRecipientName(to.slice(0, 32));
-      if (to !== GIFT_CONFIG.recipientName) {
-        setRecipientNativeName(undefined);
-      }
-    }
+    if (to) setRecipientName(to.slice(0, 32));
     if (from) setSenderName(from.slice(0, 32));
 
     // Start holiday music box by default (and seamlessly unlock on first tap/click if browser suspends autoplay)
@@ -239,14 +231,6 @@ export function WonderlandExperience() {
           </p>
           <h1 className="font-display bg-gradient-to-r from-amber-100 via-white to-rose-200 bg-clip-text text-2xl font-semibold tracking-tight text-transparent sm:text-3xl">
             Merry Christmas, {recipientName}
-            {recipientNativeName && (
-              <span
-                lang="zh-Hant"
-                className="ml-2 text-lg font-medium text-amber-200/95 sm:text-xl"
-              >
-                {recipientNativeName}
-              </span>
-            )}
           </h1>
         </div>
 
@@ -409,7 +393,6 @@ export function WonderlandExperience() {
       <GiftDialog
         payload={activeDialog}
         recipientName={recipientName}
-        recipientNativeName={recipientNativeName}
         senderName={senderName}
         onClose={() => setActiveDialog(null)}
       />
